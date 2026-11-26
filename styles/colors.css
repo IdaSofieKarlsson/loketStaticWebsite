@@ -1,0 +1,62 @@
+/*
+Role	        Name	    Hex	        Usage
+Background	    Warm linen	#F5F1EB	    Page background, replaces white
+Surface	        Stone	    #DDD8CF	    Cards, section alternates
+Primary	        Forest	    #2D5A3D	    Nav, headings, buttons
+Primary light	Sage	    #4A7C5E	    Hover states, secondary buttons
+Accent	        Rust	    #B85C2A	    CTA buttons, links, accents
+Accent light	Terracotta	#D4845A	    Hover on rust, badges, tags
+Line / divider	Warm sand	#C8BFB0	    Borders, horizontal rules, separators
+Text primary	Bark	    #2C2420	    Body copy (warm near-black, not pure #000)
+Text secondary	Driftwood	#6B5E55	    Captions, meta, muted text
+*/
+
+body {
+    background-color: grey;
+}
+
+div {
+    width: 500px;
+    height: 100px;
+    margin-top: 25px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.warm-linen {
+    background-color: #F5F1EB;
+    color: #2C2420; /* Dark text for light background */
+}
+.stone {
+    background-color: #DDD8CF;
+    color: #2C2420; /* Dark text for light background */
+}
+.forest {
+    background-color: #2D5A3D;
+    color: #F5F1EB; /* Light text for dark background */
+}
+.sage {
+    background-color: #4A7C5E;
+    color: #F5F1EB; /* Light text for dark background */
+}
+.rust {
+    background-color: #B85C2A;
+    color: #F5F1EB; /* Light text for dark background */
+}
+.terracotta {
+    background-color: #D4845A;
+    color: #F5F1EB; /* Light text for dark background */
+}
+.warm-sand {
+    background-color: #C8BFB0;
+}
+.bark {
+    background-color: #2C2420;
+    color: #F5F1EB; /* Light text for dark background */
+}
+.driftwood {
+    background-color: #6B5E55;
+    color: #F5F1EB; /* Light text for dark background */
+}
