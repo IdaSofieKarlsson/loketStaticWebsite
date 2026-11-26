@@ -1,0 +1,28 @@
+/*
+deep forest green (#2D5A3D) as the primary identity color (trustworthy, local, grounded), 
+paired with a warm rust/terracotta (#B85C2A) as accent (warmth, energy, approachability). 
+*/
+
+/*fonts
+fonts:  font-family: "Agrave Pro"       span
+        font-family: "Fira Sans"        h1, h2, h3, h4, h5, h6
+        font-family: "Montserrat"       p, li, a
+
+font-family: "Agrave Pro", cursive;
+font-family: "Fira Sans", sans-serif;
+font-family: "Montserrat", sans-serif;
+*/
+
+
+body {
+    background-color: rgb(246, 244, 244);
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Fira Sans", sans-serif;
+}
+p, li, a {
+    font-family: "Montserrat", sans-serif;
+}
+span {
+    font-family: "Agrave Pro", cursive;
+}
