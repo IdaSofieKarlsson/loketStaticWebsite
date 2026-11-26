@@ -12,9 +12,15 @@
 </head>
 <body>
     <header>
-        <img src="images/lok_bild.jpg" alt="bild av lok" width="100" height="100">
-        <p>Hyresrättsföreningen Loket</p>
-        <p>Påarp - Helsingborg</p>
+        <div>
+            <div class="logo-container">
+                <img src="images/lok_bild.jpg" alt="bild av lok" width="100" height="100">
+            </div>
+            <div>
+                <p>Hyresrättsföreningen Loket</p>
+                <p>Påarp - Helsingborg</p>
+            </div>     
+        </div>
         <nav>
             <li>
                 <ul><a href="">Om oss</a></ul>
@@ -47,11 +53,12 @@
                 <p class="p-card">Hyresrätter på Lokvägen</p>
             </div>
             <div class="card-quick-facts">
-                <h2 class="h2-card">1865</h2>
+                <h2 class="h2-card">2000</h2>
                 <p class="p-card">Föreningen grundades</p>
             </div>
             <div class="card-quick-facts">
-                <h2 class="h2-card">3 000</h2>
+                <h2 class="h2-card">3 451</h2>
+                <!-- källa till invånarantal i Påarp https://postnummerservice.se/sv/information/postnummer/skane-lan/helsingborg/paarp-->
                 <p class="p-card">Invånare i Påarp</p>
             </div>
             <div class="card-quick-facts">
@@ -59,9 +66,141 @@
                 <p class="p-card">Styrelsemedlemmar</p>
             </div>
         </section>
+
+        <!-- Argumenten för HRF Loket -->
+         <section class="container-arguments">
+            <div class="container-arguments-headings">
+                <h2>Varför Loket?</h2>
+                <h3>Vi är annorlunda</h3>
+            </div>
+            <div class="container-arguments-cards">
+                <div class="card-argument">
+                    <h3>Personlig kontakt</h3>
+                    <p>Du känner oss — vi är dina grannar. Inga callcenters, inga köer. Vi svarar på Lokvägen.</p>
+                </div>
+                <div class="card-argument">
+                    <h3>Bättre förhandlingar</h3>
+                    <p>Fokus på just er situation ger starkare mandat vid hyresförhandlingar med Willhem.</p>
+                </div>
+                <div class="card-argument">
+                    <h3>Snabbt &amp; lokalt</h3>
+                    <p>Beslut fattas av oss som bor här. Inga byråkratiska mellanhänder att vänta på.</p>
+                </div>
+                <div class="card-argument">
+                    <h3>Gemenskap</h3>
+                    <p>Vi arrangerar möten, informationskvällar och aktiviteter för alla boende på Lokvägen.</p>
+                </div>
+            </div>
+         </section>
+
+         <section class="container-styrelse">
+            <h2>Styrelsen</h2>
+            <div class="container-styrelse-cards">
+                <div class="card-styrelse">
+                    <h3>Ordförande</h3>
+                    <p>Namn på ordförande</p>
+                </div>
+                <div class="card-styrelse">
+                    <h3>Vice ordförande</h3>
+                    <p>Namn på vice ordförande</p>
+                </div>
+                <div class="card-styrelse">
+                    <h3>Kassör</h3>
+                    <p>Namn på kassör</p>
+                </div>
+                <div class="card-styrelse">
+                    <h3>Ledamot</h3>
+                    <p>Namn på ledamot</p>
+                </div>
+                <div class="card-styrelse">
+                    <h3>Ledamot</h3>
+                    <p>Namn på ledamot</p>
+                </div>
+                <div class="card-styrelse">
+                    <h3>Ledamot</h3>
+                    <p>Namn på ledamot</p>
+                </div>
+            </div>
+         </section>
+
+         <section class="container-lokalen">
+            <div class="container-lokalen-heading">
+                <h2>Vår lokal - Panncentralen</h2>
+                <h3>Öppen för alla</h3>
+            </div>
+            <div class="container-lokalen-content">
+                <div class="container-lokalen-text">
+                    <h3>Föreningslokalen på Lokvägen</h3>
+                    <p>En trevlig lokal perfekt för möten, fester, studiecirklar och aktiviteter. Fullt utrustad med kök och musikanläggning.</p>
+                    <ul>
+                        <li>Plats för upp till 30 personer</li>
+                        <li>Fullt utrustat kök</li>
+                        <li>Party-tält kan hyras</li>
+                    </ul>
+                    <a href="#">Boka lokalen</a>
+                </div>
+                <div class="container-lokalen-hyra">
+                    <p>Hyra per tillfälle</p>
+                    <ul>
+                        <li>Medlem: 300 kr</li>
+                        <li>Icke-medlem: 500 kr</li>
+                        <li>Dessutom debiteras en depositionsavgift på 500 kr</li>
+                    </ul>
+                    <a href="#">Fullständig information</a>
+                </div>
+            </div>
+         </section>
+
+         <section class="container-nyheter">
+            <h2>Aktuellt</h2>
+            <div class="container-nyheter-content">
+                <div class="card-nyhet">
+                    <div class="card-nyhet-datum">
+                        <h3>2026-10-01</h3>
+                    </div>
+                    <div class="card-nyhet-text">
+                        <h3>Hyresförhandling</h3>
+                        <p>Nu har hyresförhandlingarna för våra lägenheter på Lokvägen inletts. 
+                            Vi återkommer med mer information när förhandlingarna är klara.</p>
+                    </div>
+                </div>
+                <div class="card-nyhet">
+                    <div class="card-nyhet-datum">
+                        <h3>2026-08-05</h3>
+                    </div>
+                    <div class="card-nyhet-text">
+                        <h3>Grillkvällen tyvärr inställd</h3>
+                        <p>Tyvärr måste vi meddela att grillkvällen som var planerad den 10 augusti är inställd på grund av för få anmälningar. 
+                            Vi återkommer med information om eventuella nya datum.</p>
+                    </div>
+                </div>
+                <div class="card-nyhet">
+                    <div class="card-nyhet-datum">
+                        <h3>2026-04-15</h3>
+                    </div>
+                    <div class="card-nyhet-text">
+                        <h3>Container för trädgårdsavfall</h3>
+                        <p>Under påskhelger kommer en container för trädgårdsavfall att finnas tillgänglig för medlemmarna. Tänk på att endast lägga trädgårdsavfall i containern.</p>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <!-- Eventuellt en sektion med fakta om Påarp -->
+
+         <section class="container-bli-medlem">
+            <h2>Bli medlem i Loket idag</h2>
+            <p>Stärk din röst som hyresgäst. Låg avgift, stora fördelar — och grannarna med dig.</p>
+            <a href="#">Ansök om medlemskap</a>
+         </section>
     </main>
     <footer>
-
+        <p>© 2025 Hyresrättsföreningen Loket · Lokvägen, 260 22 Påarp · styrelsen@loket-paarp.se</p>
+        <p>
+            <a href="#">Integritetspolicy</a>
+            <a href="#">Stadgar</a>
+            <a href="#">Kontakt</a>
+        </p>
     </footer>
 </body>
 </html>
