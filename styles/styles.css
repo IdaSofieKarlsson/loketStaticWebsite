@@ -76,3 +76,33 @@ header nav ul li a:hover {
     color: #D4845A;
 }
 
+/*hero section*/
+.container-hero {
+    background-color: #2D5A3D;
+    color: #F5F1EB;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 60px 20px;
+
+}
+.hero-location {
+    color: #B85C2A;
+}
+.hero-heading-1, .hero-heading-3 {
+    color: #DDD8CF;
+}
+.hero-heading-2 {
+    color: #B85C2A;
+}
+.hero-description {
+    color: #DDD8CF;
+}
+.hero-features {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 20px 0 0 0;
+}
