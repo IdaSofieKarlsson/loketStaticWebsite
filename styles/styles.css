@@ -106,3 +106,40 @@ header nav ul li a:hover {
     padding: 0;
     margin: 20px 0 0 0;
 }
+
+/*quick facts section
+källa till invånarantal i Påarp https://postnummerservice.se/sv/information/postnummer/skane-lan/helsingborg/paarp*/
+.container-quick-facts {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 40px 20px;
+}
+.card-quick-facts {
+    background-color: #2D5A3D;
+    color: #2C2420;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+}
+.card-quick-facts-first {
+    background-color: #C8BFB0;
+}
+.card-quick-facts-second {
+    background-color: #D4845A;
+}
+.card-quick-facts-third {
+    background-color: #C8BFB0;
+}
+.card-quick-facts-fourth {
+    background-color: #D4845A;
+}
+.card-quick-facts h2 {
+    font-size: 2em;
+    margin: 0 0 10px 0;
+}
+.card-quick-facts p {
+    margin: 0;
+}
+
