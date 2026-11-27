@@ -82,19 +82,27 @@ header nav ul li a:hover {
     color: #F5F1EB;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    
     padding: 60px 20px;
 
 }
 .hero-location {
     color: #B85C2A;
 }
-.hero-heading-1, .hero-heading-3 {
+.hero-heading-1 {
     color: #DDD8CF;
+    align-items: flex-start;
+    text-align: left;
 }
 .hero-heading-2 {
     color: #B85C2A;
+    align-items: center;
+    text-align: center;
+}
+.hero-heading-3 {
+    color: #DDD8CF;
+    align-items: flex-end;
+    text-align: right;
 }
 .hero-description {
     color: #DDD8CF;
@@ -143,3 +151,82 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
     margin: 0;
 }
 
+/*arguments section, varför välja HRF Loket*/
+.container-arguments {
+    color: #2C2420;
+    padding: 40px 20px;
+}
+.container-arguments-headings {
+    display: flex;
+    justify-content: space-between;
+}
+.container-arguments-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card-argument {
+    background-color: #C8BFB0;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+}
+
+/*styrelsen section*/
+.container-styrelse {
+    color: #2C2420;
+    padding: 4rem 1.5rem;
+}
+.container-styrelse h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.container-styrelse-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;   /* centers an incomplete last row */
+    gap: 1rem;
+    max-width: 900px;          /* caps the row at 3 cards on desktop */
+    margin: 0 auto;
+}
+.card-styrelse {
+    background-color: #C8BFB0;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+}
+.card-styrelse h3 {
+    margin: 0 0 10px 0;
+}
+.card-styrelse p {
+    margin: 0;
+}
+
+
+
+
+
+/*lokalen section*/
+.container-lokalen {
+    color: #2C2420;
+    padding: 40px 20px;
+}
+.container-lokalen-heading {
+    text-align: center;
+}
+.container-lokalen-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.container-lokalen-text, .container-lokalen-hyra {
+    background-color: #C8BFB0;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+}
+.container-lokalen-text h3, .container-lokalen-hyra p {
+    margin: 0 0 10px 0;
+}
