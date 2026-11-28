@@ -21,6 +21,15 @@ font-family: "Fira Sans", sans-serif;
 font-family: "Montserrat", sans-serif;
 */
 
+/* Claude tycker detta är en bra metod för att sätta box-sizing på alla element */
+/*
+*, *::before, *::after {
+    box-sizing: border-box;
+}*/
+
+/* general element styles */
+
+
 
 body {
     background-color: #F5F1EB;
@@ -158,7 +167,7 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
 }
 .container-arguments-headings {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
 }
 .container-arguments-cards {
     display: flex;
@@ -172,13 +181,24 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
     flex: 1;
     text-align: center;
 }
+.card-argument-first {
+    background-color: #D4845A;
+}
+.card-argument-second {
+    background-color: #C8BFB0;
+}
+.card-argument-third {
+    background-color: #D4845A;
+}
+.card-argument-fourth {
+    background-color: #C8BFB0;
+}
 
-/*styrelsen section*/
 .container-styrelse {
-    color: #2C2420;
     padding: 4rem 1.5rem;
 }
 .container-styrelse h2 {
+    color: #2C2420;
     text-align: center;
     margin-bottom: 2rem;
 }
@@ -190,22 +210,30 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
     max-width: 900px;          /* caps the row at 3 cards on desktop */
     margin: 0 auto;
 }
+/* Card: grow to fill, never shrink below 240px, wrap when out of room */
 .card-styrelse {
-    background-color: #C8BFB0;
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1;
+    box-sizing: border-box;
+    flex: 1 1 240px;
+    max-width: calc((100% - 2rem) / 3);   /* a third of the row, minus the two gaps */
+    background-color: #DDD8CF;
+    border: 5px solid #6B5E55;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
     text-align: center;
 }
 .card-styrelse h3 {
-    margin: 0 0 10px 0;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #B85C2A;
+    margin-bottom: 0.25rem;
+
 }
 .card-styrelse p {
-    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #2D5A3D;
 }
-
-
-
 
 
 /*lokalen section*/
@@ -229,4 +257,66 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
 }
 .container-lokalen-text h3, .container-lokalen-hyra p {
     margin: 0 0 10px 0;
+}
+
+/*nyheter section*/
+.container-nyheter {
+    color: #2C2420;
+    padding: 40px 20px;
+}
+.container-nyheter-heading {
+    text-align: center;
+}
+.container-nyheter-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card-nyheter {
+    background-color: #C8BFB0;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+}
+.card-nyheter h3 {
+    margin: 0 0 10px 0;
+}
+.card-nyheter p {
+    margin: 0;
+}
+
+/*bli-medlem section*/
+.container-bli-medlem {
+    color: #2C2420;
+    padding: 40px 20px;
+}
+.container-bli-medlem-heading {
+    text-align: center;
+}
+.container-bli-medlem-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card-bli-medlem {
+    background-color: #C8BFB0;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+}
+.card-bli-medlem h3 {
+    margin: 0 0 10px 0;
+}
+.card-bli-medlem p {
+    margin: 0;
+}
+
+/*footer section*/
+footer {
+    background-color: #C8BFB0;
+    color: #2C2420;
+    padding: 20px;
+    text-align: center;
 }
