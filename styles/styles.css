@@ -46,6 +46,9 @@ p, li, a {
 span {
     font-family: "Agrave Pro", cursive;
 }
+a:active, a:hover {
+    color: #D4845A;
+}
 
 /*header styles*/
 header {
@@ -238,19 +241,22 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
 
 /*lokalen section*/
 .container-lokalen {
-    color: #2C2420;
+    
+    
     padding: 40px 20px;
 }
 .container-lokalen-heading {
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    color: #2C2420;
 }
 .container-lokalen-content {
     display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+    color: #F5F1EB;
+    background-color: #4A7C5E;
 }
 .container-lokalen-text, .container-lokalen-hyra {
-    background-color: #C8BFB0;
+    
     padding: 20px;
     border-radius: 8px;
     flex: 1;
@@ -288,29 +294,25 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
 
 /*bli-medlem section*/
 .container-bli-medlem {
-    color: #2C2420;
+    color: #F5F1EB;
+    background-color: #B85C2A;
     padding: 40px 20px;
-}
-.container-bli-medlem-heading {
-    text-align: center;
-}
-.container-bli-medlem-content {
     display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 20px;
 }
-.card-bli-medlem {
-    background-color: #C8BFB0;
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1;
-    text-align: center;
+.container-bli-medlem-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 50%;
 }
-.card-bli-medlem h3 {
-    margin: 0 0 10px 0;
-}
-.card-bli-medlem p {
-    margin: 0;
+
+.container-bli-medlem-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50%;
 }
 
 /*footer section*/
