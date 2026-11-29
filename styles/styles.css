@@ -266,31 +266,148 @@ källa till invånarantal i Påarp https://postnummerservice.se/sv/information/p
 }
 
 /*nyheter section*/
+/*nyheter section*/
 .container-nyheter {
     color: #2C2420;
     padding: 40px 20px;
 }
-.container-nyheter-heading {
+.container-nyheter h2 {
     text-align: center;
 }
+
+/* Scrollable list: roughly 4 rows visible, older news reached by scrolling.
+   4 rows * 7rem card height + 3 gaps * 1rem = 31rem */
 .container-nyheter-content {
     display: flex;
-    gap: 20px;
     flex-wrap: wrap;
+    gap: 1rem;
+    max-height: 31rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;   /* room for the scrollbar */
 }
-.card-nyheter {
+
+.card-nyhet {
+    box-sizing: border-box;
+    position: relative;      /* anchor for the stretched button */
+    flex: 0 0 calc((100% - 3rem) / 4);   /* 4 per row minus 3 gaps */
+    height: 7rem;
     background-color: #C8BFB0;
-    padding: 20px;
+    border: 2px solid #C8BFB0;
     border-radius: 8px;
-    flex: 1;
-    text-align: center;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.card-nyheter h3 {
-    margin: 0 0 10px 0;
+.card-nyhet:hover,
+.card-nyhet:focus-within {
+    border-color: #B85C2A;
+    transform: translateY(-2px);
 }
-.card-nyheter p {
+.card-nyhet-datum {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6B5E55;
+}
+.card-nyhet h3 {
     margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.25;
 }
+
+/* The title button: looks like plain text, clickable area covers the card */
+.card-nyhet-open {
+    all: unset;              /* reset button styling */
+    cursor: pointer;
+    font-family: "Fira Sans", sans-serif;
+    display: -webkit-box;    /* clamp long titles to 3 lines */
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.card-nyhet-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.card-nyhet-open:focus-visible::after {
+    outline: 3px solid #2D5A3D;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* Dialog */
+.nyhet-dialog {
+    width: min(40rem, 92vw);
+    max-height: 85vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #F5F1EB;
+    color: #2C2420;
+    overflow: hidden;
+}
+.nyhet-dialog::backdrop {
+    background-color: rgba(44, 36, 32, 0.65);
+}
+/* The inner wrapper fills the dialog; header stays put, body scrolls */
+.nyhet-dialog-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+.nyhet-dialog-header {
+    padding: 1.5rem 3.5rem 1rem 1.5rem;   /* right padding clears the close button */
+    border-bottom: 1px solid #C8BFB0;
+}
+.nyhet-dialog-datum {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #B85C2A;
+}
+.nyhet-dialog-header h3 {
+    margin: 0.25rem 0 0 0;
+    font-size: 1.4rem;
+}
+.nyhet-dialog-body {
+    padding: 1.25rem 1.5rem 1.75rem;
+    overflow-y: auto;
+    line-height: 1.65;
+}
+.nyhet-dialog-body p {
+    margin: 0 0 1rem 0;
+}
+.nyhet-dialog-body p:last-child {
+    margin-bottom: 0;
+}
+.nyhet-dialog-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background-color: #2D5A3D;
+    color: #F5F1EB;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.nyhet-dialog-close:hover {
+    background-color: #4A7C5E;
+}
+
+/* Stop the page scrolling behind the open dialog */
+body:has(.nyhet-dialog[open]) {
+    overflow: hidden;
+}
+
+
 
 /*bli-medlem section*/
 .container-bli-medlem {
@@ -321,4 +438,39 @@ footer {
     color: #2C2420;
     padding: 20px;
     text-align: center;
+}
+
+/*responsive adjustments for each section*/
+
+
+/* Tablet news section: 3 per row, slightly smaller text */
+@media (max-width: 900px) {
+    .card-nyhet {
+        flex-basis: calc((100% - 2rem) / 3);
+    }
+    .card-nyhet h3 {
+        font-size: 0.95rem;
+    }
+    .nyhet-dialog-header h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Mobile news section: 1 per row, shorter cards, near full-width dialog */
+@media (max-width: 600px) {
+    .container-nyheter-content {
+        max-height: 26rem;
+    }
+    .card-nyhet {
+        flex-basis: 100%;
+        height: auto;
+        min-height: 5rem;
+    }
+    .nyhet-dialog {
+        width: 94vw;
+        max-height: 90vh;
+    }
+    .nyhet-dialog-inner {
+        max-height: 90vh;
+    }
 }

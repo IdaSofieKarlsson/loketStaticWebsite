@@ -23,11 +23,11 @@
         </div>
         <nav>
             <ul>
-                <li><a href="">Om oss</a></li>
-                <li><a href="">Styrelsen</a></li>
-                <li><a href="">Lokalen</a></li>
-                <li><a href="">Nyheter</a></li>
-                <li><a href="">Bli medlem</a></li>
+                <li><a href="#argumenten">Om oss</a></li>
+                <li><a href="#styrelsen">Styrelsen</a></li>
+                <li><a href="#lokalen">Lokalen</a></li>
+                <li><a href="#nyheter">Nyheter</a></li>
+                <li><a href="#bli-medlem">Bli medlem</a></li>
             </ul>
         </nav>
     </header>
@@ -68,7 +68,7 @@
         </section>
 
         <!-- Argumenten för HRF Loket -->
-         <section class="container-arguments">
+         <section class="container-arguments" id="argumenten">
             <div class="container-arguments-headings">
                 <h2>Våra Argument</h2>
             </div>
@@ -93,7 +93,7 @@
          </section>
 
          <!-- Styrelsen -->
-         <section class="container-styrelse">
+         <section class="container-styrelse" id="styrelsen">
             <h2>Styrelsen</h2>
             <div class="container-styrelse-cards">
                 <div class="card-styrelse">
@@ -123,7 +123,7 @@
             </div>
          </section>
 
-         <section class="container-lokalen">
+         <section class="container-lokalen" id="lokalen">
             <div class="container-lokalen-heading">
                 <h2>Vår lokal - Panncentralen</h2>
                 <h3>Öppen för alla</h3>
@@ -151,40 +151,353 @@
             </div>
          </section>
 
-         <section class="container-nyheter">
-            <h2>Aktuellt</h2>
-            <div class="container-nyheter-content">
-                <div class="card-nyhet">
-                    <div class="card-nyhet-datum">
-                        <h3>2026-10-01</h3>
-                    </div>
-                    <div class="card-nyhet-text">
-                        <h3>Hyresförhandling</h3>
-                        <p>Nu har hyresförhandlingarna för våra lägenheter på Lokvägen inletts. 
-                            Vi återkommer med mer information när förhandlingarna är klara.</p>
-                    </div>
-                </div>
-                <div class="card-nyhet">
-                    <div class="card-nyhet-datum">
-                        <h3>2026-08-05</h3>
-                    </div>
-                    <div class="card-nyhet-text">
-                        <h3>Grillkvällen tyvärr inställd</h3>
-                        <p>Tyvärr måste vi meddela att grillkvällen som var planerad den 10 augusti är inställd på grund av för få anmälningar. 
-                            Vi återkommer med information om eventuella nya datum.</p>
-                    </div>
-                </div>
-                <div class="card-nyhet">
-                    <div class="card-nyhet-datum">
-                        <h3>2026-04-15</h3>
-                    </div>
-                    <div class="card-nyhet-text">
-                        <h3>Container för trädgårdsavfall</h3>
-                        <p>Under påskhelger kommer en container för trädgårdsavfall att finnas tillgänglig för medlemmarna. Tänk på att endast lägga trädgårdsavfall i containern.</p>
-                    </div>
-                </div>
-            </div>
+         <section class="container-bli-medlem" id="bli-medlem">
+            <h2>Bli medlem</h2>
+            <p>Information om hur man blir medlem i föreningen.</p>
          </section>
+
+         <section class="container-nyheter" id="nyheter">
+            <h2>Aktuellt</h2>
+
+            <div class="container-nyheter-content">
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-10-01">2026-10-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Hyresförhandling</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Nu har hyresförhandlingarna för våra lägenheter på Lokvägen inletts.
+                        Vi återkommer med mer information när förhandlingarna är klara.</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-05">2026-08-05</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Grillkvällen tyvärr inställd</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Tyvärr måste vi meddela att grillkvällen som var planerad den 10 augusti
+                        är inställd på grund av för få anmälningar.</p>
+                        <p>Vi återkommer med information om eventuella nya datum.</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <article class="card-nyhet">
+                    <time class="card-nyhet-datum" datetime="2026-08-01">2026-08-01</time>
+                    <h3>
+                        <button class="card-nyhet-open" type="button">Lorem ipsum dolor sit amet.</button>
+                    </h3>
+                    <div class="card-nyhet-full" hidden>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam sequi, accusamus iure aperiam exercitationem commodi ipsam reiciendis quidem officiis deserunt?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum suscipit laboriosam saepe error ducimus assumenda atque rerum explicabo mollitia a? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita odio suscipit dolore, molestias quia quos? Ducimus sit ea rem omnis?</p>
+                    </div>
+                </article>
+
+                <!-- repeat one <article> per news item, newest first -->
+            </div>
+
+            <!-- One shared dialog, filled by JS when a card is clicked -->
+            <dialog class="nyhet-dialog" aria-labelledby="nyhet-dialog-title">
+                <div class="nyhet-dialog-inner">
+                    <button class="nyhet-dialog-close" type="button" aria-label="Stäng">&times;</button>
+                    <div class="nyhet-dialog-header">
+                        <time class="nyhet-dialog-datum"></time>
+                        <h3 id="nyhet-dialog-title"></h3>
+                    </div>
+                    <div class="nyhet-dialog-body"></div>
+                </div>
+            </dialog>
+        </section>
 
          <!-- Eventuellt en sektion med fakta om Påarp -->
 
@@ -206,5 +519,6 @@
             <a href="#">Kontakt</a>
         </p>
     </footer>
+    <script src="scripts/nyheter.js" defer></script>
 </body>
 </html>
