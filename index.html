@@ -96,32 +96,73 @@
          <section class="container-styrelse" id="styrelsen">
             <h2>Styrelsen</h2>
             <div class="container-styrelse-cards">
-                <div class="card-styrelse">
+
+                <article class="card-styrelse">
                     <h3>Ordförande</h3>
-                    <p>Anna Betina Carlsson</p>
-                </div>
-                <div class="card-styrelse">
+                    <p><button class="card-styrelse-open" type="button">Anna Betina Carlsson</button></p>
+                    <div class="card-styrelse-full" hidden>
+                        <p>Här kommer en kort presentation av styrelsemedlemmen. Berätta gärna hur länge personen har bott på Lokvägen, vad som fick hen att engagera sig i föreningen och vilka frågor som ligger närmast hjärtat, till exempel hyresförhandlingar, trivsel i grannskapet eller aktiviteter för barn och vuxna. Du kan också nämna vad medlemmarna kan kontakta just den här personen om, och vilken roll hen har i styrelsens dagliga arbete. Texten kan vara kort eller lång. Är den längre än rutan får plats med så scrollar texten inuti rutan, medan namn och bild ligger kvar högst upp.</p>
+                    </div>
+                </article>
+
+                <article class="card-styrelse">
                     <h3>Vice ordförande</h3>
-                    <p>Dorotea Evalina Fredriksson</p>
-                </div>
-                <div class="card-styrelse">
+                    <p><button class="card-styrelse-open" type="button">Dorotea Evalina Fredriksson</button></p>
+                    <div class="card-styrelse-full" hidden>
+                        <p>Här kommer en kort presentation av styrelsemedlemmen. Berätta gärna hur länge personen har bott på Lokvägen, vad som fick hen att engagera sig i föreningen och vilka frågor som ligger närmast hjärtat, till exempel hyresförhandlingar, trivsel i grannskapet eller aktiviteter för barn och vuxna. Du kan också nämna vad medlemmarna kan kontakta just den här personen om, och vilken roll hen har i styrelsens dagliga arbete. Texten kan vara kort eller lång. Är den längre än rutan får plats med så scrollar texten inuti rutan, medan namn och bild ligger kvar högst upp.</p>
+                    </div>
+                </article>
+
+                <article class="card-styrelse">
                     <h3>Kassör</h3>
-                    <p>Ida-Sofie Karlsson</p>
-                </div>
-                <div class="card-styrelse">
+                    <p><button class="card-styrelse-open" type="button">Ida-Sofie Karlsson</button></p>
+                    <div class="card-styrelse-full" hidden>
+                        <p>Ida-Sofie är Lokets kassör och ansvarar för föreningens ekonomi: bokföring, fakturering av medlemsavgifter och redovisningen till årsmötet. Hon har över femton års erfarenhet av administrativt arbete och trivs när siffrorna går ihop och rutinerna är tydliga.</p>
+                        <p>Vid sidan av styrelsearbetet studerar hon webbutveckling, och det är hon som har byggt den här hemsidan. Hon engagerade sig i Loket för att hyresgäster ska ha en röst som är nära, personlig och lätt att nå.</p>
+                    </div>
+                </article>
+
+                <article class="card-styrelse">
                     <h3>Ledamot</h3>
-                    <p>Göran Harald Ivarsson</p>
-                </div>
-                <div class="card-styrelse">
+                    <p><button class="card-styrelse-open" type="button">Göran Harald Ivarsson</button></p>
+                    <div class="card-styrelse-full" hidden>
+                        <p>Här kommer en kort presentation av styrelsemedlemmen. Berätta gärna hur länge personen har bott på Lokvägen, vad som fick hen att engagera sig i föreningen och vilka frågor som ligger närmast hjärtat, till exempel hyresförhandlingar, trivsel i grannskapet eller aktiviteter för barn och vuxna. Du kan också nämna vad medlemmarna kan kontakta just den här personen om, och vilken roll hen har i styrelsens dagliga arbete. Texten kan vara kort eller lång. Är den längre än rutan får plats med så scrollar texten inuti rutan, medan namn och bild ligger kvar högst upp.</p>
+                    </div>
+                </article>
+
+                <article class="card-styrelse">
                     <h3>Ledamot</h3>
-                    <p>Johanna Kristina Lauritsson</p>
-                </div>
-                <div class="card-styrelse">
+                    <p><button class="card-styrelse-open" type="button">Johanna Kristina Lauritsson</button></p>
+                    <div class="card-styrelse-full" hidden>
+                        <p>Här kommer en kort presentation av styrelsemedlemmen. Berätta gärna hur länge personen har bott på Lokvägen, vad som fick hen att engagera sig i föreningen och vilka frågor som ligger närmast hjärtat, till exempel hyresförhandlingar, trivsel i grannskapet eller aktiviteter för barn och vuxna. Du kan också nämna vad medlemmarna kan kontakta just den här personen om, och vilken roll hen har i styrelsens dagliga arbete. Texten kan vara kort eller lång. Är den längre än rutan får plats med så scrollar texten inuti rutan, medan namn och bild ligger kvar högst upp.</p>
+                    </div>
+                </article>
+
+                <article class="card-styrelse">
                     <h3>Ledamot</h3>
-                    <p>Magnolia Nora Orupsson</p>
-                </div>
+                    <p><button class="card-styrelse-open" type="button">Magnolia Nora Orupsson</button></p>
+                    <div class="card-styrelse-full" hidden>
+                        <p>Här kommer en kort presentation av styrelsemedlemmen. Berätta gärna hur länge personen har bott på Lokvägen, vad som fick hen att engagera sig i föreningen och vilka frågor som ligger närmast hjärtat, till exempel hyresförhandlingar, trivsel i grannskapet eller aktiviteter för barn och vuxna. Du kan också nämna vad medlemmarna kan kontakta just den här personen om, och vilken roll hen har i styrelsens dagliga arbete. Texten kan vara kort eller lång. Är den längre än rutan får plats med så scrollar texten inuti rutan, medan namn och bild ligger kvar högst upp.</p>
+                    </div>
+                </article>
             </div>
-         </section>
+            <!-- When you have a real photo for someone, add data-photo="images/anna.jpg" to their card and it replaces the silhouette automatically. -->
+
+            <!-- One shared dialog, filled by JS when a card is clicked -->
+            <dialog class="profil-dialog" aria-labelledby="profil-dialog-namn">
+                <div class="profil-dialog-inner">
+                    <button class="profil-dialog-close" type="button" aria-label="Stäng">&times;</button>
+                    <div class="profil-dialog-header">
+                        <img class="profil-dialog-bild" src="images/profil-silhuett.svg" alt="" width="96" height="96">
+                        <div class="profil-dialog-titel">
+                            <p class="profil-dialog-roll"></p>
+                            <h3 id="profil-dialog-namn"></h3>
+                        </div>
+                    </div>
+                    <div class="profil-dialog-body"></div>
+                </div>
+            </dialog>
+        </section>
 
          <section class="container-lokalen" id="lokalen">
             <div class="container-lokalen-heading">
@@ -519,6 +560,7 @@
             <a href="#">Kontakt</a>
         </p>
     </footer>
-    <script src="scripts/nyheter.js" defer></script>
+    <script type="module" src="scripts/nyheter.js"></script>
+    <script type="module" src="scripts/styrelse.js"></script>
 </body>
 </html>
