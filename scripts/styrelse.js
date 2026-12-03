@@ -1,42 +1,35 @@
+// Board: click a card to see the member's presentation in a shared dialog.
 const PLACEHOLDER_PHOTO = "images/profil-silhuett.svg";
 
-const cardList = document.querySelector(".container-styrelse-cards");
+const cards = document.querySelector(".container-styrelse-cards");
 const dialog = document.querySelector(".profil-dialog");
-const dialogPhoto = dialog.querySelector(".profil-dialog-bild");
-const dialogRole = dialog.querySelector(".profil-dialog-roll");
-const dialogName = dialog.querySelector("#profil-dialog-namn");
-const dialogBody = dialog.querySelector(".profil-dialog-body");
-const closeButton = dialog.querySelector(".profil-dialog-close");
+const photo = document.querySelector(".profil-dialog-bild");
+const role = document.querySelector(".profil-dialog-roll");
+const name = document.querySelector("#profil-dialog-namn");
+const body = document.querySelector(".profil-dialog-body");
+const closeButton = document.querySelector(".profil-dialog-close");
 
-// Event delegation: one listener handles every card
-cardList.addEventListener("click", (event) => {
-    const openButton = event.target.closest(".card-styrelse-open");
-    if (!openButton) return;
+if (cards && dialog) {
+    cards.addEventListener("click", (event) => {
+        const button = event.target.closest(".card-styrelse-open");
+        if (!button) return;
 
-    const card = openButton.closest(".card-styrelse");
-    const role = card.querySelector("h3").textContent;
-    const name = openButton.textContent;
-    const full = card.querySelector(".card-styrelse-full");
+        const card = button.closest(".card-styrelse");
+        const full = card.querySelector(".card-styrelse-full");
 
-    dialogRole.textContent = role;
-    dialogName.textContent = name;
+        name.textContent = button.textContent;
+        role.textContent = card.querySelector("h3").textContent;
+        photo.src = card.dataset.photo || PLACEHOLDER_PHOTO;
+        photo.alt = card.dataset.photo ? button.textContent : "";
+        body.replaceChildren(...full.cloneNode(true).childNodes);
+        body.scrollTop = 0;
 
-    // Use a real photo if the card has data-photo, otherwise the silhouette
-    const photo = card.dataset.photo;
-    dialogPhoto.src = photo || PLACEHOLDER_PHOTO;
-    dialogPhoto.alt = photo ? `Foto av ${name}` : "";
+        dialog.showModal();
+    });
 
-    // Clone the hidden text so the original card stays untouched
-    dialogBody.replaceChildren(...full.cloneNode(true).childNodes);
-    dialogBody.scrollTop = 0;
+    closeButton.addEventListener("click", () => dialog.close());
 
-    dialog.showModal();
-});
-
-closeButton.addEventListener("click", () => dialog.close());
-
-// The inner wrapper fills the dialog, so a click on the dialog element
-// itself can only be a click on the backdrop
-dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-});
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+}

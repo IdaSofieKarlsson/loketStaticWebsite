@@ -1,575 +1,1152 @@
 /*
-Role	        Name	    Hex	        Usage
-Background	    Warm linen	#F5F1EB	    Page background, replaces white
-Surface	        Stone	    #EDE9E3	    Cards, section alternates
-Primary	        Forest	    #2D5A3D	    Nav, headings, buttons
-Primary light	Sage	    #4A7C5E	    Hover states, secondary buttons
-Accent	        Rust	    #B85C2A	    CTA buttons, links, accents
-Accent light	Terracotta	#D4845A	    Hover on rust, badges, tags
-Line / divider	Warm sand	#C8BFB0	    Borders, horizontal rules, separators
-Text primary	Bark	    #2C2420	    Body copy (warm near-black, not pure #000)
-Text secondary	Driftwood	#6B5E55	    Captions, meta, muted text
+Palette
+Role            Name         Hex
+Background      Warm linen   #F5F1EB
+Surface         Stone        #DDD8CF
+Primary         Forest       #2D5A3D
+Primary deep    Deep forest  #1F4029
+Primary light   Sage         #4A7C5E
+Accent          Rust         #B85C2A
+Accent dark     Dark rust    #8F4519   (rust text on light backgrounds)
+Accent light    Terracotta   #D4845A
+Peach           Peach        #F0B896   (light accent text on dark green)
+Line / divider  Warm sand    #C8BFB0
+Text primary    Bark         #2C2420
+Text secondary  Driftwood    #6B5E55
+
+Fonts
+"Agrave Pro"  span
+"Fira Sans"   h1-h6
+"Montserrat"  p, li, a, buttons
+
+Layout
+Flexbox only. Sections are full-width colour bands; the padding-inline
+formula keeps the content in a centred column of max 1100px.
+Breakpoints: 1024px (tablet), 768px (mobile nav + stacked layouts), 480px (small phones)
 */
 
-/*fonts
-fonts:  font-family: "Agrave Pro"       span
-        font-family: "Fira Sans"        h1, h2, h3, h4, h5, h6
-        font-family: "Montserrat"       p, li, a
 
-font-family: "Agrave Pro", cursive;
-font-family: "Fira Sans", sans-serif;
-font-family: "Montserrat", sans-serif;
-*/
+/* ========== Base ========== */
 
-/* Claude tycker detta är en bra metod för att sätta box-sizing på alla element */
-/*
 *, *::before, *::after {
     box-sizing: border-box;
-}*/
+}
 
-/* general element styles */
-
-
+html {
+    scroll-behavior: smooth;
+}
 
 body {
+    margin: 0;
     background-color: #F5F1EB;
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
+    color: #2C2420;
+    font-family: "Montserrat", sans-serif;
+    line-height: 1.6;
 }
+
 h1, h2, h3, h4, h5, h6 {
     font-family: "Fira Sans", sans-serif;
+    line-height: 1.2;
+    margin: 0 0 0.5em;
 }
-p, li, a {
+
+p, li, a, button {
     font-family: "Montserrat", sans-serif;
 }
+
+p {
+    margin: 0 0 1em;
+}
+
 span {
     font-family: "Agrave Pro", cursive;
 }
-a:active, a:hover {
-    color: #D4845A;
+
+a {
+    color: #8F4519;
 }
 
-/*header styles*/
+a:hover,
+a:active {
+    color: #B85C2A;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+:focus-visible {
+    outline: 3px solid #D4845A;
+    outline-offset: 3px;
+}
+
+section[id] {
+    scroll-margin-top: 5rem;
+}
+
+/* Shared horizontal gutter: 1.25rem minimum, centred 1100px column above that */
+header,
+main > section,
+footer {
+    padding-inline: max(1.25rem, calc((100% - 1100px) / 2));
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background-color: #F5F1EB;
+    color: #1F4029;
+    font-weight: 600;
+    border-radius: 0.4rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Shared section heading */
+.container-arguments h2,
+.container-styrelse h2,
+.container-nyheter h2,
+.container-lokalen h2,
+.container-bli-medlem h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+    font-weight: 700;
+}
+
+
+/* ========== Header and navigation ========== */
+
 header {
-    background-color: #2D5A3D;
-    color: #F5F1EB;
-    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    background-color: #2D5A3D;
+    color: #F5F1EB;
+    box-shadow: 0 2px 12px rgba(44, 36, 32, 0.25);
 }
-header .header-left {
+
+.header-left {
     display: flex;
     align-items: center;
+    gap: 0.9rem;
+    color: inherit;
+    text-decoration: none;
 }
-header .logo-container img {
+
+.header-left:hover,
+.header-left:active {
+    color: inherit;
+}
+
+.logo-container img {
     display: block;
-    margin: 0 auto;
+    border-radius: 50%;
+    border: 2px solid #F0B896;
+    object-fit: cover;
 }
-header .header-text {
-    margin-left: 15px;
+
+.header-text p {
+    margin: 0;
+    line-height: 1.25;
 }
+
+.header-text p:first-child {
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.header-text p:last-child {
+    font-size: 0.8rem;
+    color: #DDD8CF;
+}
+
 header nav ul {
     list-style: none;
     display: flex;
-    justify-content: center;
-    padding: 0;
+    align-items: center;
+    gap: 0.25rem;
     margin: 0;
-}
-header nav ul li {
-    margin: 0 15px;
-}
-header nav ul li a {
-    color: #F5F1EB;
-    text-decoration: none;
-}
-header nav ul li a:hover {
-    color: #D4845A;
+    padding: 0;
 }
 
-/*hero section*/
-.container-hero {
-    background-color: #2D5A3D;
+header nav a {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    border-radius: 2rem;
     color: #F5F1EB;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+header nav a:hover {
+    background-color: #1F4029;
+    color: #F0B896;
+}
+
+header nav a[aria-current="page"] {
+    background-color: #1F4029;
+}
+
+/* The CTA item in the nav */
+header nav li:last-child a {
+    margin-left: 0.5rem;
+    background-color: #B85C2A;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+header nav li:last-child a:hover {
+    background-color: #8F4519;
+    color: #FFFFFF;
+}
+
+/* Hamburger button, hidden on desktop */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.6rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.nav-toggle:hover {
+    background-color: #1F4029;
+}
+
+.nav-toggle-bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #F5F1EB;
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ========== Hero ========== */
+
+.container-hero {
+    position: relative;
     display: flex;
     flex-direction: column;
-    
-    padding: 60px 20px;
-
+    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-bottom: clamp(4.5rem, 10vw, 7rem);
+    background-color: #1F4029;
+    color: #F5F1EB;
+    overflow: hidden;
 }
+
+/* Decorative railway track along the bottom of the hero */
+.container-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.5rem;
+    height: 6px;
+    background-image: repeating-linear-gradient(90deg, #B85C2A 0, #B85C2A 24px, transparent 24px, transparent 36px);
+    opacity: 0.6;
+}
+
 .hero-location {
-    color: #B85C2A;
-}
-.hero-heading-1 {
-    color: #DDD8CF;
-    align-items: flex-start;
-    text-align: left;
-}
-.hero-heading-2 {
-    color: #B85C2A;
-    align-items: center;
-    text-align: center;
-}
-.hero-heading-3 {
-    color: #DDD8CF;
-    align-items: flex-end;
-    text-align: right;
-}
-.hero-description {
-    color: #DDD8CF;
-}
-.hero-features {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-    padding: 0;
-    margin: 20px 0 0 0;
+    align-self: flex-start;
+    margin-bottom: 1.25rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid #F0B896;
+    border-radius: 2rem;
+    color: #F0B896;
+    font-size: 1.15rem;
 }
 
-/*quick facts section
-källa till invånarantal i Påarp https://postnummerservice.se/sv/information/postnummer/skane-lan/helsingborg/paarp*/
+.container-hero h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 6.5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.hero-heading-1 {
+    align-self: flex-start;
+    text-align: left;
+    color: #DDD8CF;
+}
+
+.hero-heading-2 {
+    align-self: center;
+    text-align: center;
+    color: #F0B896;
+}
+
+.hero-heading-3 {
+    align-self: flex-end;
+    text-align: right;
+    color: #DDD8CF;
+}
+
+.hero-description {
+    max-width: 38rem;
+    margin: 2rem 0 0;
+    font-size: 1.1rem;
+    color: #DDD8CF;
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-features li {
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    background-color: #2D5A3D;
+    color: #F5F1EB;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+
+/* ========== Quick facts ========== */
+
 .container-quick-facts {
     display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 40px 20px;
-}
-.card-quick-facts {
-    background-color: #2D5A3D;
-    color: #2C2420;
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1;
-    text-align: center;
-}
-.card-quick-facts-first {
-    background-color: #C8BFB0;
-}
-.card-quick-facts-second {
-    background-color: #D4845A;
-}
-.card-quick-facts-third {
-    background-color: #C8BFB0;
-}
-.card-quick-facts-fourth {
-    background-color: #D4845A;
-}
-.card-quick-facts h2 {
-    font-size: 2em;
-    margin: 0 0 10px 0;
-}
-.card-quick-facts p {
-    margin: 0;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: -2.75rem;
+    padding-bottom: 3rem;
+    position: relative;
+    z-index: 2;
 }
 
-/*arguments section, varför välja HRF Loket*/
-.container-arguments {
+.card-quick-facts {
+    flex: 1 1 11rem;
+    padding: 1.5rem 1rem;
+    border-radius: 0.9rem;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(44, 36, 32, 0.15);
+}
+
+.card-quick-facts .h2-card {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+}
+
+.card-quick-facts .p-card {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.card-quick-facts-first {
+    background-color: #DDD8CF;
     color: #2C2420;
-    padding: 40px 20px;
 }
+
+.card-quick-facts-second {
+    background-color: #B85C2A;
+    color: #FFFFFF;
+}
+
+.card-quick-facts-third {
+    background-color: #2D5A3D;
+    color: #F5F1EB;
+}
+
+.card-quick-facts-fourth {
+    background-color: #C8BFB0;
+    color: #2C2420;
+}
+
+
+/* ========== Arguments ========== */
+
+.container-arguments {
+    padding-block: 4rem;
+    background-color: #DDD8CF;
+}
+
 .container-arguments-headings {
-    display: flex;
-    justify-content: center;
+    margin-bottom: 1.5rem;
 }
+
+.container-arguments-headings h2 {
+    margin: 0;
+    color: #1F4029;
+}
+
 .container-arguments-cards {
     display: flex;
-    gap: 20px;
     flex-wrap: wrap;
-}
-.card-argument {
-    background-color: #C8BFB0;
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1;
-    text-align: center;
-}
-.card-argument-first {
-    background-color: #D4845A;
-}
-.card-argument-second {
-    background-color: #C8BFB0;
-}
-.card-argument-third {
-    background-color: #D4845A;
-}
-.card-argument-fourth {
-    background-color: #C8BFB0;
+    gap: 1.25rem;
 }
 
+.card-argument {
+    flex: 1 1 15rem;
+    padding: 1.5rem;
+    border-top: 5px solid #2D5A3D;
+    border-radius: 0.6rem;
+    background-color: #F5F1EB;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-argument:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(44, 36, 32, 0.12);
+}
+
+.card-argument-second { border-top-color: #B85C2A; }
+.card-argument-third  { border-top-color: #4A7C5E; }
+.card-argument-fourth { border-top-color: #D4845A; }
+
+.card-argument h3 {
+    font-size: 1.25rem;
+    color: #1F4029;
+}
+
+.card-argument p {
+    margin: 0;
+    color: #6B5E55;
+}
+
+
+/* ========== Board ========== */
+
 .container-styrelse {
-    padding: 4rem 1.5rem;
+    padding-block: 4rem;
 }
+
 .container-styrelse h2 {
-    color: #2C2420;
-    text-align: center;
-    margin-bottom: 2rem;
+    color: #1F4029;
+    margin-bottom: 1.5rem;
 }
+
 .container-styrelse-cards {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;   /* centers an incomplete last row */
     gap: 1rem;
-    max-width: 900px;          /* caps the row at 3 cards on desktop */
-    margin: 0 auto;
 }
-/* Card: grow to fill, never shrink below 240px, wrap when out of room */
+
 .card-styrelse {
-    box-sizing: border-box;
-    flex: 1 1 240px;
-    max-width: calc((100% - 2rem) / 3);   /* a third of the row, minus the two gaps */
+    position: relative;
+    flex: 0 1 calc((100% - 2rem) / 3);
+    padding: 1.5rem;
+    border: 1px solid #C8BFB0;
+    border-left: 5px solid #6B5E55;
+    border-radius: 0.6rem;
     background-color: #DDD8CF;
-    border: 5px solid #6B5E55;
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
-    text-align: center;
-    position: relative;   /* anchor for the stretched button */
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: transform 0.2s, box-shadow 0.2s, border-left-color 0.2s;
 }
+
 .card-styrelse:hover,
 .card-styrelse:focus-within {
-    border-color: #B85C2A;
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    border-left-color: #B85C2A;
+    box-shadow: 0 10px 20px rgba(44, 36, 32, 0.15);
 }
-/* Name button: looks like the plain text, clickable area covers the card */
+
+.card-styrelse h3 {
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6B5E55;
+}
+
+.card-styrelse p {
+    margin: 0;
+}
+
+/* The whole card is clickable: the button stretches over it */
 .card-styrelse-open {
-    all: unset;          /* font, colour and alignment inherit from the <p> */
+    all: unset;
+    display: block;
     cursor: pointer;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1F4029;
 }
+
 .card-styrelse-open::after {
     content: "";
     position: absolute;
     inset: 0;
 }
+
 .card-styrelse-open:focus-visible::after {
-    outline: 3px solid #2D5A3D;
-    outline-offset: 2px;
-    border-radius: 12px;
+    outline: 3px solid #D4845A;
+    outline-offset: 3px;
+    border-radius: 0.6rem;
 }
 
-/* Profile dialog */
-.profil-dialog {
-    width: min(36rem, 92vw);
-    max-height: 85vh;
-    padding: 0;
-    border: none;
-    border-radius: 12px;
-    background-color: #F5F1EB;
-    color: #2C2420;
-    overflow: hidden;
-}
-.profil-dialog::backdrop {
-    background-color: rgba(44, 36, 32, 0.65);
-}
-.profil-dialog-inner {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    max-height: 85vh;
-}
-.profil-dialog-header {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.5rem 3.5rem 1.25rem 1.5rem;   /* right padding clears the close button */
-    border-bottom: 1px solid #C8BFB0;
-}
-.profil-dialog-bild {
-    flex-shrink: 0;
-    width: 6rem;
-    height: 6rem;
-    border-radius: 50%;
-    border: 3px solid #C8BFB0;
-    object-fit: cover;
-}
-.profil-dialog-roll {
-    margin: 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #B85C2A;
-}
-.profil-dialog-titel h3 {
-    margin: 0.25rem 0 0 0;
-    font-size: 1.5rem;
-    color: #2D5A3D;
-}
-.profil-dialog-body {
-    padding: 1.25rem 1.5rem 1.75rem;
-    overflow-y: auto;
-    line-height: 1.65;
-}
-.profil-dialog-body p {
-    margin: 0 0 1rem 0;
-}
-.profil-dialog-body p:last-child {
-    margin-bottom: 0;
-}
-.profil-dialog-close {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: none;
-    border-radius: 50%;
+
+/* ========== Venue ========== */
+
+.container-lokalen {
+    padding-block: 4rem;
     background-color: #2D5A3D;
     color: #F5F1EB;
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-}
-.profil-dialog-close:hover {
-    background-color: #4A7C5E;
 }
 
-.card-styrelse h3 {
-    font-size: 0.8125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #B85C2A;
-    margin-bottom: 0.25rem;
-
-}
-.card-styrelse p {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: #2D5A3D;
-}
-
-
-/*lokalen section*/
-.container-lokalen {
-    
-    
-    padding: 40px 20px;
-}
 .container-lokalen-heading {
-    display: flex;
-    justify-content: space-between;
-    color: #2C2420;
+    margin-bottom: 2rem;
 }
+
+.container-lokalen-heading h2 {
+    margin-bottom: 0.25rem;
+    color: #F5F1EB;
+}
+
+.container-lokalen-heading h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #F0B896;
+}
+
 .container-lokalen-content {
     display: flex;
-    color: #F5F1EB;
-    background-color: #4A7C5E;
-}
-.container-lokalen-text, .container-lokalen-hyra {
-    
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1;
-}
-.container-lokalen-text h3, .container-lokalen-hyra p {
-    margin: 0 0 10px 0;
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
-/*nyheter section*/
-/*nyheter section*/
-.container-nyheter {
+.container-lokalen-text {
+    flex: 2 1 20rem;
+}
+
+.container-lokalen-text h3 {
+    font-size: 1.3rem;
+}
+
+.container-lokalen-text ul {
+    margin: 0 0 1.5rem;
+    padding-left: 1.2rem;
+}
+
+.container-lokalen-text li::marker {
+    color: #F0B896;
+}
+
+.container-lokalen-hyra {
+    flex: 1 1 16rem;
+    align-self: flex-start;
+    padding: 1.5rem;
+    border-radius: 0.9rem;
+    background-color: #F5F1EB;
     color: #2C2420;
-    padding: 40px 20px;
-}
-.container-nyheter h2 {
-    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
-/* Scrollable list: roughly 4 rows visible, older news reached by scrolling.
-   4 rows * 7rem card height + 3 gaps * 1rem = 31rem */
+.container-lokalen-hyra > p {
+    margin-bottom: 0.5rem;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1F4029;
+}
+
+.container-lokalen-hyra ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.2rem;
+}
+
+/* Buttons used across the site */
+.container-lokalen-text a,
+.container-lokalen-hyra a,
+.container-bli-medlem-action a,
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    background-color: #B85C2A;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.container-lokalen-text a:hover,
+.container-lokalen-hyra a:hover,
+.container-bli-medlem-action a:hover,
+.button:hover {
+    background-color: #8F4519;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.container-lokalen-hyra a {
+    background-color: #2D5A3D;
+}
+
+.container-lokalen-hyra a:hover {
+    background-color: #1F4029;
+}
+
+
+/* ========== News ========== */
+
+.container-nyheter {
+    padding-block: 4rem;
+}
+
+.container-nyheter h2 {
+    color: #1F4029;
+    margin-bottom: 1.5rem;
+}
+
+/* Scrollable list: 4 cards per row on desktop */
 .container-nyheter-content {
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     gap: 1rem;
-    max-height: 31rem;
+    max-height: 32rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
     overflow-y: auto;
-    padding-right: 0.5rem;   /* room for the scrollbar */
+    scrollbar-color: #6B5E55 #DDD8CF;
 }
 
 .card-nyhet {
-    box-sizing: border-box;
-    position: relative;      /* anchor for the stretched button */
-    flex: 0 0 calc((100% - 3rem) / 4);   /* 4 per row minus 3 gaps */
-    height: 7rem;
-    background-color: #C8BFB0;
-    border: 2px solid #C8BFB0;
-    border-radius: 8px;
-    padding: 1rem;
+    position: relative;
+    flex: 0 0 calc((100% - 3rem) / 4);
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    gap: 0.35rem;
+    padding: 1.1rem;
+    border: 1px solid #C8BFB0;
+    border-top: 4px solid #B85C2A;
+    border-radius: 0.6rem;
+    background-color: #FFFFFF;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
+
 .card-nyhet:hover,
 .card-nyhet:focus-within {
-    border-color: #B85C2A;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(44, 36, 32, 0.15);
 }
+
 .card-nyhet-datum {
-    font-family: "Montserrat", sans-serif;
     font-size: 0.8rem;
     font-weight: 600;
     color: #6B5E55;
 }
+
 .card-nyhet h3 {
     margin: 0;
     font-size: 1.05rem;
-    line-height: 1.25;
 }
 
-/* The title button: looks like plain text, clickable area covers the card */
 .card-nyhet-open {
-    all: unset;              /* reset button styling */
+    all: unset;
     cursor: pointer;
     font-family: "Fira Sans", sans-serif;
-    display: -webkit-box;    /* clamp long titles to 3 lines */
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-weight: 700;
+    color: #1F4029;
 }
+
 .card-nyhet-open::after {
     content: "";
     position: absolute;
     inset: 0;
 }
+
 .card-nyhet-open:focus-visible::after {
-    outline: 3px solid #2D5A3D;
+    outline: 3px solid #D4845A;
     outline-offset: 2px;
-    border-radius: 8px;
+    border-radius: 0.6rem;
 }
 
-/* Dialog */
-.nyhet-dialog {
-    width: min(40rem, 92vw);
+
+/* ========== Dialogs (news + board) ========== */
+
+.nyhet-dialog,
+.profil-dialog {
+    width: min(40rem, calc(100% - 2rem));
     max-height: 85vh;
     padding: 0;
-    border: none;
-    border-radius: 12px;
+    border: 0;
+    border-radius: 1rem;
     background-color: #F5F1EB;
     color: #2C2420;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     overflow: hidden;
 }
-.nyhet-dialog::backdrop {
+
+.nyhet-dialog::backdrop,
+.profil-dialog::backdrop {
     background-color: rgba(44, 36, 32, 0.65);
 }
-/* The inner wrapper fills the dialog; header stays put, body scrolls */
-.nyhet-dialog-inner {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    max-height: 85vh;
-}
-.nyhet-dialog-header {
-    padding: 1.5rem 3.5rem 1rem 1.5rem;   /* right padding clears the close button */
-    border-bottom: 1px solid #C8BFB0;
-}
-.nyhet-dialog-datum {
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #B85C2A;
-}
-.nyhet-dialog-header h3 {
-    margin: 0.25rem 0 0 0;
-    font-size: 1.4rem;
-}
-.nyhet-dialog-body {
-    padding: 1.25rem 1.5rem 1.75rem;
-    overflow-y: auto;
-    line-height: 1.65;
-}
-.nyhet-dialog-body p {
-    margin: 0 0 1rem 0;
-}
-.nyhet-dialog-body p:last-child {
-    margin-bottom: 0;
-}
-.nyhet-dialog-close {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: none;
-    border-radius: 50%;
-    background-color: #2D5A3D;
-    color: #F5F1EB;
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-}
-.nyhet-dialog-close:hover {
-    background-color: #4A7C5E;
-}
 
-/* Stop the page scrolling behind either the news or profile dialog */
+/* Lock page scroll while a dialog is open */
 body:has(.nyhet-dialog[open]),
 body:has(.profil-dialog[open]) {
     overflow: hidden;
 }
 
-/*bli-medlem section*/
-.container-bli-medlem {
-    color: #F5F1EB;
-    background-color: #B85C2A;
-    padding: 40px 20px;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-.container-bli-medlem-text {
+.nyhet-dialog-inner,
+.profil-dialog-inner {
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    width: 50%;
+    max-height: 85vh;
+    padding: 1.75rem;
+    border-top: 6px solid #B85C2A;
+}
+
+.nyhet-dialog-close,
+.profil-dialog-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: #DDD8CF;
+    color: #2C2420;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nyhet-dialog-close:hover,
+.profil-dialog-close:hover {
+    background-color: #C8BFB0;
+}
+
+.nyhet-dialog-header,
+.profil-dialog-header {
+    flex: 0 0 auto;
+    padding-right: 2.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #C8BFB0;
+}
+
+.nyhet-dialog-datum {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6B5E55;
+}
+
+.nyhet-dialog-header h3,
+.profil-dialog-titel h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: #1F4029;
+}
+
+.profil-dialog-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.profil-dialog-bild {
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 3px solid #DDD8CF;
+    object-fit: cover;
+}
+
+.profil-dialog-roll {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8F4519;
+}
+
+/* The only part that scrolls: heading and photo stay put */
+.nyhet-dialog-body,
+.profil-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.nyhet-dialog-body p:last-child,
+.profil-dialog-body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========== Membership ========== */
+
+.container-bli-medlem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-block: 3.5rem;
+    background-color: #B85C2A;
+    color: #FFFFFF;
+}
+
+.container-bli-medlem-text {
+    flex: 1 1 22rem;
+}
+
+.container-bli-medlem h2 {
+    margin-bottom: 0.5rem;
+    color: #FFFFFF;
+}
+
+.container-bli-medlem-text p {
+    max-width: 34rem;
+    margin: 0 0 0.75rem;
+}
+
+.container-bli-medlem-text p:last-child {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+.container-bli-medlem-text a {
+    color: #FFFFFF;
 }
 
 .container-bli-medlem-action {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50%;
+    flex: 0 0 auto;
 }
 
-/*footer section*/
+.container-bli-medlem-action a {
+    background-color: #F5F1EB;
+    color: #1F4029;
+    font-size: 1.05rem;
+}
+
+.container-bli-medlem-action a:hover {
+    background-color: #1F4029;
+    color: #F5F1EB;
+}
+
+
+/* ========== Footer ========== */
+
 footer {
-    background-color: #C8BFB0;
-    color: #2C2420;
-    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+    background-color: #2C2420;
+    color: #C8BFB0;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: #F5F1EB;
+}
+
+footer a:hover {
+    color: #F0B896;
+}
+
+footer p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+
+/* ========== Subpages (stadgar, panncentralen) ========== */
+
+.container-page-hero {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+    background-color: #1F4029;
+    color: #F5F1EB;
+}
+
+.container-page-hero h1 {
+    margin: 0.5rem 0 0.5rem;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 800;
+    color: #F5F1EB;
+}
+
+.container-page-hero p {
+    max-width: 38rem;
+    margin: 0;
+    color: #DDD8CF;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: #F0B896;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.container-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 3rem 4rem;
+}
+
+.container-page-content h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    color: #1F4029;
+}
+
+.page-card {
+    padding: 1.5rem;
+    border: 1px solid #C8BFB0;
+    border-left: 5px solid #4A7C5E;
+    border-radius: 0.6rem;
+    background-color: #FFFFFF;
+}
+
+.page-card > :last-child {
+    margin-bottom: 0;
+}
+
+.page-card ul,
+.page-card ol {
+    margin: 0 0 1em;
+    padding-left: 1.3rem;
+}
+
+.page-card li {
+    margin-bottom: 0.35rem;
+}
+
+.page-card-notice {
+    border-left-color: #B85C2A;
+    background-color: #DDD8CF;
+}
+
+/* Stadgar: numbered articles */
+.stadgar-paragraf h2 span {
+    margin-right: 0.5rem;
+    color: #8F4519;
+}
+
+.price-table {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.price-box {
+    flex: 1 1 10rem;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    background-color: #2D5A3D;
+    color: #F5F1EB;
     text-align: center;
 }
 
-/*responsive adjustments for each section*/
+.price-box p {
+    margin: 0;
+}
+
+.price-box-amount {
+    font-family: "Fira Sans", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #F0B896;
+}
 
 
-/* Tablet news section: 3 per row, slightly smaller text */
-@media (max-width: 900px) {
+/* ========== Tablet (up to 1024px) ========== */
+
+@media (max-width: 1024px) {
     .card-nyhet {
         flex-basis: calc((100% - 2rem) / 3);
     }
-    .card-nyhet h3 {
-        font-size: 0.95rem;
-    }
-    .nyhet-dialog-header h3 {
-        font-size: 1.25rem;
+
+    .card-styrelse {
+        flex-basis: calc((100% - 1rem) / 2);
     }
 }
 
-/* Mobile news section: 1 per row, shorter cards, near full-width dialog */
-@media (max-width: 600px) {
+
+/* ========== Mobile (up to 768px) ========== */
+
+@media (max-width: 768px) {
+    /* Hamburger navigation */
+    .nav-toggle {
+        display: flex;
+    }
+
+    header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 0.75rem 1.25rem 1.25rem;
+        background-color: #2D5A3D;
+        border-top: 1px solid #4A7C5E;
+        box-shadow: 0 12px 20px rgba(44, 36, 32, 0.3);
+    }
+
+    header.nav-open nav {
+        display: block;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    header nav a {
+        padding: 0.85rem 1rem;
+        border-radius: 0.5rem;
+    }
+
+    header nav li:last-child a {
+        margin: 0.5rem 0 0;
+        text-align: center;
+    }
+
+    /* Hero: left-aligned, no staggering */
+    .hero-heading-1,
+    .hero-heading-2,
+    .hero-heading-3 {
+        align-self: flex-start;
+        text-align: left;
+    }
+
+    .container-quick-facts {
+        margin-top: -2rem;
+    }
+
+    .card-nyhet {
+        flex-basis: calc((100% - 1rem) / 2);
+    }
+
+    .container-nyheter-content {
+        max-height: 28rem;
+    }
+
+    .container-arguments,
+    .container-styrelse,
+    .container-lokalen,
+    .container-nyheter {
+        padding-block: 3rem;
+    }
+}
+
+
+/* ========== Small phones (up to 480px) ========== */
+
+@media (max-width: 480px) {
+    .header-text p:first-child {
+        font-size: 0.95rem;
+    }
+
+    .header-text p:last-child {
+        font-size: 0.72rem;
+    }
+
+    .card-styrelse,
+    .card-nyhet {
+        flex-basis: 100%;
+    }
+
+    .card-quick-facts {
+        flex-basis: calc((100% - 1rem) / 2);
+        padding: 1.1rem 0.5rem;
+    }
+
     .container-nyheter-content {
         max-height: 26rem;
     }
-    .card-nyhet {
-        flex-basis: 100%;
-        height: auto;
-        min-height: 5rem;
-    }
-    .nyhet-dialog {
-        width: 94vw;
+
+    .nyhet-dialog,
+    .profil-dialog {
         max-height: 90vh;
     }
-    .nyhet-dialog-inner {
+
+    .nyhet-dialog-inner,
+    .profil-dialog-inner {
         max-height: 90vh;
+        padding: 1.25rem;
+    }
+
+    .profil-dialog-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .container-bli-medlem-action,
+    .container-bli-medlem-action a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* ========== Reduced motion ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
     }
 }
