@@ -19,4 +19,4 @@ The scripts are ES modules, so open the site through a local server
 (e.g. the VS Code "Live Server" extension), not by double-clicking the file.
 
 ## Deploy
-GitHub Pages: Settings → Pages → deploy from the `main` branch, root folder.
+Deployment on Github pages: [https://idasofiekarlsson.github.io/loketStaticWebsite/index.html]
