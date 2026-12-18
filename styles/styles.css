@@ -1,18 +1,13 @@
 /*
-Palette
-Role            Name         Hex
-Background      Warm linen   #F5F1EB
-Surface         Stone        #DDD8CF
-Primary         Forest       #2D5A3D
-Primary deep    Deep forest  #1F4029
-Primary light   Sage         #4A7C5E
-Accent          Rust         #B85C2A
-Accent dark     Dark rust    #8F4519   (rust text on light backgrounds)
-Accent light    Terracotta   #D4845A
-Peach           Peach        #F0B896   (light accent text on dark green)
-Line / divider  Warm sand    #C8BFB0
-Text primary    Bark         #2C2420
-Text secondary  Driftwood    #6B5E55
+Palette (measured from photos of the area, see farger-och-tegel.css)
+
+YELLOW BRICK        RED BRICK / FALU RED          BLUE WOOD             NEUTRALS
+Y50  #F8F3E6 page   T500 #A65D45 brick red        B450 #4E607C main     W    #FBFAF6 window white
+Y100 #EFE6CF cards  F500 #9A453B falu red         B500 #3F4F6B          Mortar #D6CDBA
+Y200 #E2D4AF        F600 #7B372F header/buttons                         A900 #1C1F23 text
+Y300 #D3C08D        F700 #5C2924 hero
+Y400 #C2AA6C main yellow
+Y700 #685633        Y800 #483B24 secondary text    Y900 #2D2617 text on yellow
 
 Fonts
 "Agrave Pro"  span
@@ -24,6 +19,33 @@ Flexbox only. Sections are full-width colour bands; the padding-inline
 formula keeps the content in a centred column of max 1100px.
 Breakpoints: 1024px (tablet), 768px (mobile nav + stacked layouts), 480px (small phones)
 */
+
+
+/* ========== Brick patterns (reusable) ==========
+Running bond, tile 104x56px. One data-URI per pattern, shared through selector lists.
+Use the classes .brick-red / .brick-yellow / .brick-dark on any element,
+or add a selector to the lists below to use the pattern on a ::before / ::after band. */
+
+.brick-red,
+.container-hero::after,
+.container-page-hero::after {
+    background-color: #A65D45;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22104%22 height=%2256%22 viewBox=%220 0 104 56%22%3E%3Crect width=%22104%22 height=%2256%22 fill=%22%23D6CDBA%22/%3E%3Crect x=%220%22 y=%223%22 width=%2249%22 height=%2211%22 fill=%22%23A65D45%22/%3E%3Crect x=%2252%22 y=%223%22 width=%2249%22 height=%2211%22 fill=%22%23AF6850%22/%3E%3Crect x=%220%22 y=%2217%22 width=%2223%22 height=%2211%22 fill=%22%23B26E55%22/%3E%3Crect x=%2226%22 y=%2217%22 width=%2249%22 height=%2211%22 fill=%22%239C543D%22/%3E%3Crect x=%2278%22 y=%2217%22 width=%2226%22 height=%2211%22 fill=%22%23A25A43%22/%3E%3Crect x=%220%22 y=%2231%22 width=%2249%22 height=%2211%22 fill=%22%23A25A43%22/%3E%3Crect x=%2252%22 y=%2231%22 width=%2249%22 height=%2211%22 fill=%22%23A65D45%22/%3E%3Crect x=%220%22 y=%2245%22 width=%2223%22 height=%2211%22 fill=%22%23AF6850%22/%3E%3Crect x=%2226%22 y=%2245%22 width=%2249%22 height=%2211%22 fill=%22%23B26E55%22/%3E%3Crect x=%2278%22 y=%2245%22 width=%2226%22 height=%2211%22 fill=%22%239C543D%22/%3E%3C/svg%3E");
+    background-size: 104px 56px;
+}
+
+.brick-yellow,
+.container-bli-medlem::before {
+    background-color: #C2AA6C;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22104%22 height=%2256%22 viewBox=%220 0 104 56%22%3E%3Crect width=%22104%22 height=%2256%22 fill=%22%23D6CDBA%22/%3E%3Crect x=%220%22 y=%223%22 width=%2249%22 height=%2211%22 fill=%22%23C2AA6C%22/%3E%3Crect x=%2252%22 y=%223%22 width=%2249%22 height=%2211%22 fill=%22%23CBB57A%22/%3E%3Crect x=%220%22 y=%2217%22 width=%2223%22 height=%2211%22 fill=%22%23C7B072%22/%3E%3Crect x=%2226%22 y=%2217%22 width=%2249%22 height=%2211%22 fill=%22%23B89F5F%22/%3E%3Crect x=%2278%22 y=%2217%22 width=%2226%22 height=%2211%22 fill=%22%23BFA666%22/%3E%3Crect x=%220%22 y=%2231%22 width=%2249%22 height=%2211%22 fill=%22%23BFA666%22/%3E%3Crect x=%2252%22 y=%2231%22 width=%2249%22 height=%2211%22 fill=%22%23C2AA6C%22/%3E%3Crect x=%220%22 y=%2245%22 width=%2223%22 height=%2211%22 fill=%22%23CBB57A%22/%3E%3Crect x=%2226%22 y=%2245%22 width=%2249%22 height=%2211%22 fill=%22%23C7B072%22/%3E%3Crect x=%2278%22 y=%2245%22 width=%2226%22 height=%2211%22 fill=%22%23B89F5F%22/%3E%3C/svg%3E");
+    background-size: 104px 56px;
+}
+
+.brick-dark {
+    background-color: #5C2924;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22104%22 height=%2256%22 viewBox=%220 0 104 56%22%3E%3Crect width=%22104%22 height=%2256%22 fill=%22%234B211D%22/%3E%3Crect x=%220%22 y=%223%22 width=%2249%22 height=%2211%22 fill=%22%235C2924%22/%3E%3Crect x=%2252%22 y=%223%22 width=%2249%22 height=%2211%22 fill=%22%2356261F%22/%3E%3Crect x=%220%22 y=%2217%22 width=%2223%22 height=%2211%22 fill=%22%2359271F%22/%3E%3Crect x=%2226%22 y=%2217%22 width=%2249%22 height=%2211%22 fill=%22%23632E28%22/%3E%3Crect x=%2278%22 y=%2217%22 width=%2226%22 height=%2211%22 fill=%22%23602A25%22/%3E%3Crect x=%220%22 y=%2231%22 width=%2249%22 height=%2211%22 fill=%22%23602A25%22/%3E%3Crect x=%2252%22 y=%2231%22 width=%2249%22 height=%2211%22 fill=%22%235C2924%22/%3E%3Crect x=%220%22 y=%2245%22 width=%2223%22 height=%2211%22 fill=%22%2356261F%22/%3E%3Crect x=%2226%22 y=%2245%22 width=%2249%22 height=%2211%22 fill=%22%2359271F%22/%3E%3Crect x=%2278%22 y=%2245%22 width=%2226%22 height=%2211%22 fill=%22%23632E28%22/%3E%3C/svg%3E");
+    background-size: 104px 56px;
+}
 
 
 /* ========== Base ========== */
@@ -38,8 +60,8 @@ html {
 
 body {
     margin: 0;
-    background-color: #F5F1EB;
-    color: #2C2420;
+    background-color: #F8F3E6;
+    color: #1C1F23;
     font-family: "Montserrat", sans-serif;
     line-height: 1.6;
 }
@@ -63,12 +85,12 @@ span {
 }
 
 a {
-    color: #8F4519;
+    color: #9A453B;
 }
 
 a:hover,
 a:active {
-    color: #B85C2A;
+    color: #5C2924;
 }
 
 img {
@@ -77,8 +99,17 @@ img {
 }
 
 :focus-visible {
-    outline: 3px solid #D4845A;
+    outline: 3px solid #4E607C;
     outline-offset: 3px;
+}
+
+/* Light focus ring on the dark backgrounds */
+header :focus-visible,
+.container-hero :focus-visible,
+.container-page-hero :focus-visible,
+.container-lokalen :focus-visible,
+footer :focus-visible {
+    outline-color: #F8F3E6;
 }
 
 section[id] {
@@ -99,8 +130,8 @@ footer {
     top: -4rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background-color: #F5F1EB;
-    color: #1F4029;
+    background-color: #F8F3E6;
+    color: #5C2924;
     font-weight: 600;
     border-radius: 0.4rem;
 }
@@ -131,9 +162,9 @@ header {
     align-items: center;
     gap: 1rem;
     padding-block: 0.75rem;
-    background-color: #2D5A3D;
-    color: #F5F1EB;
-    box-shadow: 0 2px 12px rgba(44, 36, 32, 0.25);
+    background-color: #7B372F;
+    color: #F8F3E6;
+    box-shadow: 0 2px 12px rgba(28, 31, 35, 0.35);
 }
 
 .header-left {
@@ -152,7 +183,7 @@ header {
 .logo-container img {
     display: block;
     border-radius: 50%;
-    border: 2px solid #F0B896;
+    border: 2px solid #D3C08D;
     object-fit: cover;
 }
 
@@ -169,7 +200,7 @@ header {
 
 .header-text p:last-child {
     font-size: 0.8rem;
-    color: #DDD8CF;
+    color: #E2D4AF;
 }
 
 header nav ul {
@@ -185,7 +216,7 @@ header nav a {
     display: block;
     padding: 0.5rem 0.9rem;
     border-radius: 2rem;
-    color: #F5F1EB;
+    color: #F8F3E6;
     font-size: 0.95rem;
     font-weight: 500;
     text-decoration: none;
@@ -193,25 +224,25 @@ header nav a {
 }
 
 header nav a:hover {
-    background-color: #1F4029;
-    color: #F0B896;
+    background-color: #5C2924;
+    color: #D3C08D;
 }
 
 header nav a[aria-current="page"] {
-    background-color: #1F4029;
+    background-color: #5C2924;
 }
 
 /* The CTA item in the nav */
 header nav li:last-child a {
     margin-left: 0.5rem;
-    background-color: #B85C2A;
-    color: #FFFFFF;
+    background-color: #C2AA6C;
+    color: #2D2617;
     font-weight: 600;
 }
 
 header nav li:last-child a:hover {
-    background-color: #8F4519;
-    color: #FFFFFF;
+    background-color: #D3C08D;
+    color: #2D2617;
 }
 
 /* Hamburger button, hidden on desktop */
@@ -230,7 +261,7 @@ header nav li:last-child a:hover {
 }
 
 .nav-toggle:hover {
-    background-color: #1F4029;
+    background-color: #5C2924;
 }
 
 .nav-toggle-bar {
@@ -238,7 +269,7 @@ header nav li:last-child a:hover {
     width: 100%;
     height: 3px;
     border-radius: 2px;
-    background-color: #F5F1EB;
+    background-color: #F8F3E6;
     transition: transform 0.25s, opacity 0.25s;
 }
 
@@ -262,31 +293,29 @@ header nav li:last-child a:hover {
     display: flex;
     flex-direction: column;
     padding-top: clamp(3rem, 8vw, 6rem);
-    padding-bottom: clamp(4.5rem, 10vw, 7rem);
-    background-color: #1F4029;
-    color: #F5F1EB;
+    padding-bottom: calc(56px + 2.5rem);
+    background-color: #5C2924;
+    color: #F8F3E6;
     overflow: hidden;
 }
 
-/* Decorative railway track along the bottom of the hero */
+/* Decorative brick band along the bottom of the hero (pattern defined in "Brick patterns") */
 .container-hero::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 1.5rem;
-    height: 6px;
-    background-image: repeating-linear-gradient(90deg, #B85C2A 0, #B85C2A 24px, transparent 24px, transparent 36px);
-    opacity: 0.6;
+    bottom: 0;
+    height: 56px;
 }
 
 .hero-location {
     align-self: flex-start;
     margin-bottom: 1.25rem;
     padding: 0.3rem 0.9rem;
-    border: 1px solid #F0B896;
+    border: 1px solid #D3C08D;
     border-radius: 2rem;
-    color: #F0B896;
+    color: #D3C08D;
     font-size: 1.15rem;
 }
 
@@ -300,26 +329,26 @@ header nav li:last-child a:hover {
 .hero-heading-1 {
     align-self: flex-start;
     text-align: left;
-    color: #DDD8CF;
+    color: #EFE6CF;
 }
 
 .hero-heading-2 {
     align-self: center;
     text-align: center;
-    color: #F0B896;
+    color: #D3C08D;
 }
 
 .hero-heading-3 {
     align-self: flex-end;
     text-align: right;
-    color: #DDD8CF;
+    color: #EFE6CF;
 }
 
 .hero-description {
     max-width: 38rem;
     margin: 2rem 0 0;
     font-size: 1.1rem;
-    color: #DDD8CF;
+    color: #E2D4AF;
 }
 
 .hero-features {
@@ -334,8 +363,8 @@ header nav li:last-child a:hover {
 .hero-features li {
     padding: 0.4rem 1rem;
     border-radius: 2rem;
-    background-color: #2D5A3D;
-    color: #F5F1EB;
+    background-color: #7B372F;
+    color: #F8F3E6;
     font-size: 0.9rem;
     font-weight: 500;
 }
@@ -347,7 +376,7 @@ header nav li:last-child a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-top: -2.75rem;
+    margin-top: -28px;
     padding-bottom: 3rem;
     position: relative;
     z-index: 2;
@@ -358,7 +387,7 @@ header nav li:last-child a:hover {
     padding: 1.5rem 1rem;
     border-radius: 0.9rem;
     text-align: center;
-    box-shadow: 0 8px 20px rgba(44, 36, 32, 0.15);
+    box-shadow: 0 8px 20px rgba(28, 31, 35, 0.2);
 }
 
 .card-quick-facts .h2-card {
@@ -374,23 +403,23 @@ header nav li:last-child a:hover {
 }
 
 .card-quick-facts-first {
-    background-color: #DDD8CF;
-    color: #2C2420;
+    background-color: #E2D4AF;
+    color: #2D2617;
 }
 
 .card-quick-facts-second {
-    background-color: #B85C2A;
-    color: #FFFFFF;
+    background-color: #9A453B;
+    color: #F8F3E6;
 }
 
 .card-quick-facts-third {
-    background-color: #2D5A3D;
-    color: #F5F1EB;
+    background-color: #4E607C;
+    color: #F8F3E6;
 }
 
 .card-quick-facts-fourth {
-    background-color: #C8BFB0;
-    color: #2C2420;
+    background-color: #A65D45;
+    color: #FBFAF6;
 }
 
 
@@ -398,7 +427,7 @@ header nav li:last-child a:hover {
 
 .container-arguments {
     padding-block: 4rem;
-    background-color: #DDD8CF;
+    background-color: #EFE6CF;
 }
 
 .container-arguments-headings {
@@ -407,7 +436,7 @@ header nav li:last-child a:hover {
 
 .container-arguments-headings h2 {
     margin: 0;
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .container-arguments-cards {
@@ -419,29 +448,29 @@ header nav li:last-child a:hover {
 .card-argument {
     flex: 1 1 15rem;
     padding: 1.5rem;
-    border-top: 5px solid #2D5A3D;
+    border-top: 5px solid #9A453B;
     border-radius: 0.6rem;
-    background-color: #F5F1EB;
+    background-color: #F8F3E6;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card-argument:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(44, 36, 32, 0.12);
+    box-shadow: 0 10px 20px rgba(28, 31, 35, 0.15);
 }
 
-.card-argument-second { border-top-color: #B85C2A; }
-.card-argument-third  { border-top-color: #4A7C5E; }
-.card-argument-fourth { border-top-color: #D4845A; }
+.card-argument-second { border-top-color: #4E607C; }
+.card-argument-third  { border-top-color: #AD9150; }
+.card-argument-fourth { border-top-color: #A65D45; }
 
 .card-argument h3 {
     font-size: 1.25rem;
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .card-argument p {
     margin: 0;
-    color: #6B5E55;
+    color: #483B24;
 }
 
 
@@ -452,7 +481,7 @@ header nav li:last-child a:hover {
 }
 
 .container-styrelse h2 {
-    color: #1F4029;
+    color: #5C2924;
     margin-bottom: 1.5rem;
 }
 
@@ -466,18 +495,18 @@ header nav li:last-child a:hover {
     position: relative;
     flex: 0 1 calc((100% - 2rem) / 3);
     padding: 1.5rem;
-    border: 1px solid #C8BFB0;
-    border-left: 5px solid #6B5E55;
+    border: 1px solid #D6CDBA;
+    border-left: 5px solid #685633;
     border-radius: 0.6rem;
-    background-color: #DDD8CF;
+    background-color: #EFE6CF;
     transition: transform 0.2s, box-shadow 0.2s, border-left-color 0.2s;
 }
 
 .card-styrelse:hover,
 .card-styrelse:focus-within {
     transform: translateY(-4px);
-    border-left-color: #B85C2A;
-    box-shadow: 0 10px 20px rgba(44, 36, 32, 0.15);
+    border-left-color: #9A453B;
+    box-shadow: 0 10px 20px rgba(28, 31, 35, 0.15);
 }
 
 .card-styrelse h3 {
@@ -486,7 +515,7 @@ header nav li:last-child a:hover {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6B5E55;
+    color: #483B24;
 }
 
 .card-styrelse p {
@@ -501,7 +530,7 @@ header nav li:last-child a:hover {
     font-family: "Fira Sans", sans-serif;
     font-size: 1.3rem;
     font-weight: 700;
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .card-styrelse-open::after {
@@ -511,7 +540,7 @@ header nav li:last-child a:hover {
 }
 
 .card-styrelse-open:focus-visible::after {
-    outline: 3px solid #D4845A;
+    outline: 3px solid #4E607C;
     outline-offset: 3px;
     border-radius: 0.6rem;
 }
@@ -521,8 +550,8 @@ header nav li:last-child a:hover {
 
 .container-lokalen {
     padding-block: 4rem;
-    background-color: #2D5A3D;
-    color: #F5F1EB;
+    background-color: #4E607C;
+    color: #F8F3E6;
 }
 
 .container-lokalen-heading {
@@ -531,14 +560,14 @@ header nav li:last-child a:hover {
 
 .container-lokalen-heading h2 {
     margin-bottom: 0.25rem;
-    color: #F5F1EB;
+    color: #F8F3E6;
 }
 
 .container-lokalen-heading h3 {
     margin: 0;
     font-size: 1.1rem;
     font-weight: 500;
-    color: #F0B896;
+    color: #EFE6CF;
 }
 
 .container-lokalen-content {
@@ -561,7 +590,7 @@ header nav li:last-child a:hover {
 }
 
 .container-lokalen-text li::marker {
-    color: #F0B896;
+    color: #EFE6CF;
 }
 
 .container-lokalen-hyra {
@@ -569,9 +598,9 @@ header nav li:last-child a:hover {
     align-self: flex-start;
     padding: 1.5rem;
     border-radius: 0.9rem;
-    background-color: #F5F1EB;
-    color: #2C2420;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    background-color: #F8F3E6;
+    color: #1C1F23;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 
 .container-lokalen-hyra > p {
@@ -579,7 +608,7 @@ header nav li:last-child a:hover {
     font-family: "Fira Sans", sans-serif;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .container-lokalen-hyra ul {
@@ -595,8 +624,8 @@ header nav li:last-child a:hover {
     display: inline-block;
     padding: 0.75rem 1.5rem;
     border-radius: 2rem;
-    background-color: #B85C2A;
-    color: #FFFFFF;
+    background-color: #7B372F;
+    color: #F8F3E6;
     font-weight: 600;
     text-decoration: none;
     transition: background-color 0.2s, transform 0.2s;
@@ -606,17 +635,28 @@ header nav li:last-child a:hover {
 .container-lokalen-hyra a:hover,
 .container-bli-medlem-action a:hover,
 .button:hover {
-    background-color: #8F4519;
-    color: #FFFFFF;
+    background-color: #5C2924;
+    color: #F8F3E6;
     transform: translateY(-2px);
 }
 
 .container-lokalen-hyra a {
-    background-color: #2D5A3D;
+    background-color: #7B372F;
 }
 
 .container-lokalen-hyra a:hover {
-    background-color: #1F4029;
+    background-color: #5C2924;
+}
+
+/* The "Boka lokalen" button sits on the blue background, so it is yellow */
+.container-lokalen-text a {
+    background-color: #C2AA6C;
+    color: #2D2617;
+}
+
+.container-lokalen-text a:hover {
+    background-color: #D3C08D;
+    color: #2D2617;
 }
 
 
@@ -627,7 +667,7 @@ header nav li:last-child a:hover {
 }
 
 .container-nyheter h2 {
-    color: #1F4029;
+    color: #5C2924;
     margin-bottom: 1.5rem;
 }
 
@@ -640,7 +680,7 @@ header nav li:last-child a:hover {
     max-height: 32rem;
     padding: 0.25rem 0.75rem 0.25rem 0.25rem;
     overflow-y: auto;
-    scrollbar-color: #6B5E55 #DDD8CF;
+    scrollbar-color: #685633 #EFE6CF;
 }
 
 .card-nyhet {
@@ -650,23 +690,23 @@ header nav li:last-child a:hover {
     flex-direction: column;
     gap: 0.35rem;
     padding: 1.1rem;
-    border: 1px solid #C8BFB0;
-    border-top: 4px solid #B85C2A;
+    border: 1px solid #D6CDBA;
+    border-top: 4px solid #9A453B;
     border-radius: 0.6rem;
-    background-color: #FFFFFF;
+    background-color: #FBFAF6;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card-nyhet:hover,
 .card-nyhet:focus-within {
     transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(44, 36, 32, 0.15);
+    box-shadow: 0 8px 18px rgba(28, 31, 35, 0.15);
 }
 
 .card-nyhet-datum {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #6B5E55;
+    color: #483B24;
 }
 
 .card-nyhet h3 {
@@ -679,7 +719,7 @@ header nav li:last-child a:hover {
     cursor: pointer;
     font-family: "Fira Sans", sans-serif;
     font-weight: 700;
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .card-nyhet-open::after {
@@ -689,7 +729,7 @@ header nav li:last-child a:hover {
 }
 
 .card-nyhet-open:focus-visible::after {
-    outline: 3px solid #D4845A;
+    outline: 3px solid #4E607C;
     outline-offset: 2px;
     border-radius: 0.6rem;
 }
@@ -704,15 +744,15 @@ header nav li:last-child a:hover {
     padding: 0;
     border: 0;
     border-radius: 1rem;
-    background-color: #F5F1EB;
-    color: #2C2420;
+    background-color: #F8F3E6;
+    color: #1C1F23;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     overflow: hidden;
 }
 
 .nyhet-dialog::backdrop,
 .profil-dialog::backdrop {
-    background-color: rgba(44, 36, 32, 0.65);
+    background-color: rgba(28, 31, 35, 0.7);
 }
 
 /* Lock page scroll while a dialog is open */
@@ -728,7 +768,7 @@ body:has(.profil-dialog[open]) {
     flex-direction: column;
     max-height: 85vh;
     padding: 1.75rem;
-    border-top: 6px solid #B85C2A;
+    border-top: 6px solid #9A453B;
 }
 
 .nyhet-dialog-close,
@@ -740,8 +780,8 @@ body:has(.profil-dialog[open]) {
     height: 2.5rem;
     border: 0;
     border-radius: 50%;
-    background-color: #DDD8CF;
-    color: #2C2420;
+    background-color: #E2D4AF;
+    color: #1C1F23;
     font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
@@ -750,7 +790,7 @@ body:has(.profil-dialog[open]) {
 
 .nyhet-dialog-close:hover,
 .profil-dialog-close:hover {
-    background-color: #C8BFB0;
+    background-color: #D3C08D;
 }
 
 .nyhet-dialog-header,
@@ -759,7 +799,7 @@ body:has(.profil-dialog[open]) {
     padding-right: 2.5rem;
     padding-bottom: 1rem;
     margin-bottom: 1rem;
-    border-bottom: 1px solid #C8BFB0;
+    border-bottom: 1px solid #D6CDBA;
 }
 
 .nyhet-dialog-datum {
@@ -767,14 +807,14 @@ body:has(.profil-dialog[open]) {
     margin-bottom: 0.25rem;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #6B5E55;
+    color: #483B24;
 }
 
 .nyhet-dialog-header h3,
 .profil-dialog-titel h3 {
     margin: 0;
     font-size: clamp(1.3rem, 3vw, 1.7rem);
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .profil-dialog-header {
@@ -786,7 +826,7 @@ body:has(.profil-dialog[open]) {
 .profil-dialog-bild {
     flex: 0 0 auto;
     border-radius: 50%;
-    border: 3px solid #DDD8CF;
+    border: 3px solid #E2D4AF;
     object-fit: cover;
 }
 
@@ -796,7 +836,7 @@ body:has(.profil-dialog[open]) {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #8F4519;
+    color: #9A453B;
 }
 
 /* The only part that scrolls: heading and photo stay put */
@@ -822,9 +862,21 @@ body:has(.profil-dialog[open]) {
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem 3rem;
-    padding-block: 3.5rem;
-    background-color: #B85C2A;
-    color: #FFFFFF;
+    position: relative;
+    padding-top: calc(56px + 2.5rem);
+    padding-bottom: 3.5rem;
+    background-color: #C2AA6C;
+    color: #2D2617;
+}
+
+/* Brick band along the top of the membership section */
+.container-bli-medlem::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
 }
 
 .container-bli-medlem-text {
@@ -833,7 +885,7 @@ body:has(.profil-dialog[open]) {
 
 .container-bli-medlem h2 {
     margin-bottom: 0.5rem;
-    color: #FFFFFF;
+    color: #2D2617;
 }
 
 .container-bli-medlem-text p {
@@ -847,7 +899,7 @@ body:has(.profil-dialog[open]) {
 }
 
 .container-bli-medlem-text a {
-    color: #FFFFFF;
+    color: #2D2617;
 }
 
 .container-bli-medlem-action {
@@ -855,14 +907,14 @@ body:has(.profil-dialog[open]) {
 }
 
 .container-bli-medlem-action a {
-    background-color: #F5F1EB;
-    color: #1F4029;
+    background-color: #7B372F;
+    color: #F8F3E6;
     font-size: 1.05rem;
 }
 
 .container-bli-medlem-action a:hover {
-    background-color: #1F4029;
-    color: #F5F1EB;
+    background-color: #5C2924;
+    color: #F8F3E6;
 }
 
 
@@ -875,8 +927,8 @@ footer {
     justify-content: space-between;
     gap: 0.5rem 2rem;
     padding-block: 2rem;
-    background-color: #2C2420;
-    color: #C8BFB0;
+    background-color: #1C1F23;
+    color: #E2D4AF;
     font-size: 0.9rem;
 }
 
@@ -885,11 +937,11 @@ footer p {
 }
 
 footer a {
-    color: #F5F1EB;
+    color: #F8F3E6;
 }
 
 footer a:hover {
-    color: #F0B896;
+    color: #D3C08D;
 }
 
 footer p:last-child {
@@ -902,35 +954,46 @@ footer p:last-child {
 /* ========== Subpages (stadgar, panncentralen) ========== */
 
 .container-page-hero {
+    position: relative;
     padding-top: 3rem;
-    padding-bottom: 3.5rem;
-    background-color: #1F4029;
-    color: #F5F1EB;
+    padding-bottom: calc(56px + 2rem);
+    background-color: #5C2924;
+    color: #F8F3E6;
+}
+
+/* Brick band along the bottom of the subpage hero */
+.container-page-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
 }
 
 .container-page-hero h1 {
     margin: 0.5rem 0 0.5rem;
     font-size: clamp(1.9rem, 5vw, 3rem);
     font-weight: 800;
-    color: #F5F1EB;
+    color: #F8F3E6;
 }
 
 .container-page-hero p {
     max-width: 38rem;
     margin: 0;
-    color: #DDD8CF;
+    color: #E2D4AF;
 }
 
 .back-link {
     display: inline-block;
     margin-bottom: 0.5rem;
-    color: #F0B896;
+    color: #D3C08D;
     font-size: 0.9rem;
     text-decoration: none;
 }
 
 .back-link:hover {
-    color: #FFFFFF;
+    color: #FBFAF6;
     text-decoration: underline;
 }
 
@@ -944,15 +1007,15 @@ footer p:last-child {
 .container-page-content h2 {
     margin-bottom: 0.75rem;
     font-size: 1.5rem;
-    color: #1F4029;
+    color: #5C2924;
 }
 
 .page-card {
     padding: 1.5rem;
-    border: 1px solid #C8BFB0;
-    border-left: 5px solid #4A7C5E;
+    border: 1px solid #D6CDBA;
+    border-left: 5px solid #4E607C;
     border-radius: 0.6rem;
-    background-color: #FFFFFF;
+    background-color: #FBFAF6;
 }
 
 .page-card > :last-child {
@@ -970,14 +1033,14 @@ footer p:last-child {
 }
 
 .page-card-notice {
-    border-left-color: #B85C2A;
-    background-color: #DDD8CF;
+    border-left-color: #9A453B;
+    background-color: #EFE6CF;
 }
 
 /* Stadgar: numbered articles */
 .stadgar-paragraf h2 span {
     margin-right: 0.5rem;
-    color: #8F4519;
+    color: #9A453B;
 }
 
 .price-table {
@@ -990,8 +1053,8 @@ footer p:last-child {
     flex: 1 1 10rem;
     padding: 1rem;
     border-radius: 0.6rem;
-    background-color: #2D5A3D;
-    color: #F5F1EB;
+    background-color: #4E607C;
+    color: #F8F3E6;
     text-align: center;
 }
 
@@ -1003,7 +1066,7 @@ footer p:last-child {
     font-family: "Fira Sans", sans-serif;
     font-size: 1.8rem;
     font-weight: 800;
-    color: #F0B896;
+    color: #EFE6CF;
 }
 
 
@@ -1035,9 +1098,9 @@ footer p:last-child {
         right: 0;
         display: none;
         padding: 0.75rem 1.25rem 1.25rem;
-        background-color: #2D5A3D;
-        border-top: 1px solid #4A7C5E;
-        box-shadow: 0 12px 20px rgba(44, 36, 32, 0.3);
+        background-color: #7B372F;
+        border-top: 1px solid #9A453B;
+        box-shadow: 0 12px 20px rgba(28, 31, 35, 0.35);
     }
 
     header.nav-open nav {
@@ -1069,7 +1132,7 @@ footer p:last-child {
     }
 
     .container-quick-facts {
-        margin-top: -2rem;
+        margin-top: -28px;
     }
 
     .card-nyhet {
